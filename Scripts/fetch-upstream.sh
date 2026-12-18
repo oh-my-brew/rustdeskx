@@ -8,7 +8,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/common.sh"
 
 OUTPUT_APP="${1:-$ROOT_DIR/dist/upstream/RustDesk.app}"
-CACHE_DIR="${RUSTDESKX_CACHE_DIR:-$ROOT_DIR/.cache}"
+CACHE_DIR="${DESKRUST_CACHE_DIR:-$ROOT_DIR/.cache}"
 DMG_PATH="$CACHE_DIR/$UPSTREAM_DMG_NAME"
 MOUNT_DIR=""
 
@@ -33,7 +33,7 @@ fi
 
 printf '%s  %s\n' "$UPSTREAM_DMG_SHA256" "$DMG_PATH" | /usr/bin/shasum -a 256 -c -
 
-MOUNT_DIR="$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/rustdeskx-mount.XXXXXX")"
+MOUNT_DIR="$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/deskrust-mount.XXXXXX")"
 /usr/bin/hdiutil attach "$DMG_PATH" -nobrowse -readonly -mountpoint "$MOUNT_DIR" -quiet
 [[ -d "$MOUNT_DIR/RustDesk.app" ]] || die "RustDesk.app was not found in the upstream DMG"
 [[ ! -e "$OUTPUT_APP" ]] || die "output already exists: $OUTPUT_APP"

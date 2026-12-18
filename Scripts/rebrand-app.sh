@@ -28,7 +28,7 @@ OLD_EXECUTABLE="$(/usr/bin/plutil -extract CFBundleExecutable raw "$SOURCE_PLIST
 [[ -x "$SOURCE_APP/Contents/MacOS/$OLD_EXECUTABLE" ]] || die "source executable is missing"
 
 /usr/bin/codesign --verify --deep --strict "$SOURCE_APP"
-ENTITLEMENTS_FILE="$(/usr/bin/mktemp "${TMPDIR:-/tmp}/rustdeskx-entitlements.XXXXXX")"
+ENTITLEMENTS_FILE="$(/usr/bin/mktemp "${TMPDIR:-/tmp}/deskrust-entitlements.XXXXXX")"
 trap '/bin/rm -f -- "$ENTITLEMENTS_FILE"' EXIT
 
 app_entitlements() {
@@ -61,7 +61,7 @@ if /usr/libexec/PlistBuddy -c 'Print :CFBundleURLTypes:0:CFBundleURLName' "$OUTP
   /usr/libexec/PlistBuddy -c "Set :CFBundleURLTypes:0:CFBundleURLName $BUNDLE_ID" "$OUTPUT_PLIST"
 fi
 if /usr/libexec/PlistBuddy -c 'Print :CFBundleURLTypes:0:CFBundleURLSchemes:0' "$OUTPUT_PLIST" >/dev/null 2>&1; then
-  /usr/libexec/PlistBuddy -c 'Set :CFBundleURLTypes:0:CFBundleURLSchemes:0 rustdeskx' "$OUTPUT_PLIST"
+  /usr/libexec/PlistBuddy -c 'Set :CFBundleURLTypes:0:CFBundleURLSchemes:0 deskrust' "$OUTPUT_PLIST"
 fi
 
 # File-provider backed folders can reattach Finder metadata while the bundle is

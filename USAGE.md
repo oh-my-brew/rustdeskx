@@ -1,9 +1,9 @@
-# RustDeskX 使用说明
+# DeskRust 使用说明
 
 ## 推荐网络结构
 
 ```text
-手机或控制电脑 ── Tailscale ── 被控 Mac 上的 RustDeskX:21118
+手机或控制电脑 ── Tailscale ── 被控 Mac 上的 DeskRust:21118
 ```
 
 所有设备登录同一个 Tailnet 后，可以直接使用 Tailscale IP：
@@ -23,33 +23,33 @@ mac-name.your-tailnet.ts.net:21118
 
 ## macOS 权限
 
-在“系统设置 → 隐私与安全性”中为 RustDeskX 开启：
+在“系统设置 → 隐私与安全性”中为 DeskRust 开启：
 
 - 屏幕与系统录音
 - 辅助功能
 - 输入监控（系统提示时）
 
-Bundle ID 与官方 RustDesk 不同，因此官方应用原有权限不会继承。修改权限后应完全退出并重新打开 RustDeskX。
+Bundle ID 与官方 RustDesk 不同，因此官方应用原有权限不会继承。修改权限后应完全退出并重新打开 DeskRust。
 
-## RustDeskX 设置
+## DeskRust 设置
 
 - 常规：开启硬件加速或硬件编解码。
 - 安全：使用固定强密码。
 - 安全：开启“允许 IP 直接访问”。
-- 账户 2FA 属于 RustDesk Server Pro；仅使用 Tailscale + Direct IP 时，访问控制来自 Tailscale 身份/ACL 与 RustDeskX 固定密码。
+- 账户 2FA 属于 RustDesk Server Pro；仅使用 Tailscale + Direct IP 时，访问控制来自 Tailscale 身份/ACL 与 DeskRust 固定密码。
 
 ## 无人值守
 
 无人值守表示被控设备无人确认时，仍可通过固定密码建立远程会话。需要满足：
 
-- RustDeskX 正在运行，或已正确配置登录启动/后台服务。
+- DeskRust 正在运行，或已正确配置登录启动/后台服务。
 - 固定密码已启用。
 - macOS 的屏幕录制和辅助功能权限已授予。
 - 被控 Mac 未关机，并能通过 Tailscale 到达。
 
-RustDeskX 可以在用户登录后运行并接受 Direct IP 连接。上游系统服务和部分进程间通信使用 `/Applications/RustDesk.app` 下的路径。需要在重启后、用户登录前接入时，应单独验证系统服务。
+DeskRust 可以在用户登录后运行并接受 Direct IP 连接。上游系统服务和部分进程间通信使用 `/Applications/RustDesk.app` 下的路径。需要在重启后、用户登录前接入时，应单独验证系统服务。
 
-使用本项目 Release 或 Homebrew 的 `brew upgrade --cask rustdeskx` 更新。应用内的官方静默更新依赖上游系统服务，使用 RustDeskX 时请保持该选项关闭。
+使用本项目 Release 或 Homebrew 的 `brew upgrade --cask deskrust` 更新。应用内的官方静默更新依赖上游系统服务，使用 DeskRust 时请保持该选项关闭。
 
 ## 连通性排查
 

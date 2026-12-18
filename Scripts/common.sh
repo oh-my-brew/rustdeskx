@@ -7,9 +7,9 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # shellcheck source=../Config/upstream.env
 source "$ROOT_DIR/Config/upstream.env"
 
-APP_NAME="RustDeskX"
-BUNDLE_ID="com.omzcj.rustdeskx"
-EXECUTABLE_NAME="RustDeskX"
+APP_NAME="DeskRust"
+BUNDLE_ID="com.omzcj.deskrust"
+EXECUTABLE_NAME="DeskRust"
 TEAM_ID="566UG6DQ7E"
 RELEASE_VERSION="${UPSTREAM_VERSION}.${RELEASE_REVISION}"
 UPSTREAM_DMG_NAME="rustdesk-${UPSTREAM_VERSION}-${UPSTREAM_ARCH}.dmg"

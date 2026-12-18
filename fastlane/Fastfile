@@ -9,7 +9,7 @@ import_from_git(
 default_platform(:mac)
 
 platform :mac do
-  desc "Build, sign, notarize, and optionally publish RustDeskX"
+  desc "Build, sign, notarize, and optionally publish DeskRust"
   lane :release do
     root = File.expand_path("..", __dir__)
     escaped_root = Shellwords.escape(root)
@@ -31,21 +31,21 @@ platform :mac do
       Apple Silicon only. Built from the verified RustDesk #{upstream_version} arm64 DMG, signed with Developer ID and notarized by Apple.
 
       - [RustDesk #{upstream_version} source](https://github.com/rustdesk/rustdesk/tree/#{upstream_version})
-      - [RustDeskX #{version} packaging source](https://github.com/oh-my-brew/rustdeskx/tree/#{tag})
+      - [DeskRust #{version} packaging source](https://github.com/oh-my-brew/rustdeskx/tree/#{tag})
       - [AGPL-3.0 and third-party notices](https://github.com/oh-my-brew/rustdeskx/blob/#{tag}/THIRD_PARTY_NOTICES.md)
     MARKDOWN
 
     shared_macos_developer_id(
-      app_identifiers: ["com.omzcj.rustdeskx"],
+      app_identifiers: ["com.omzcj.deskrust"],
       validation_command: "cd #{escaped_root} && bash -n Scripts/*.sh",
       package_command: "cd #{escaped_root} && Scripts/package-release.sh #{escaped_version}",
       notarize_command: "cd #{escaped_root} && Scripts/notarize-release.sh #{escaped_version}",
       release_command: <<~SHELL
         cd #{escaped_root}
         gh release create #{escaped_tag} \
-          dist/RustDeskX-#{escaped_version}-arm64.zip \
-          dist/RustDeskX-#{escaped_version}-arm64.zip.sha256 \
-          --verify-tag --title "RustDeskX #{version}" --generate-notes \
+          dist/DeskRust-#{escaped_version}-arm64.zip \
+          dist/DeskRust-#{escaped_version}-arm64.zip.sha256 \
+          --verify-tag --title "DeskRust #{version}" --generate-notes \
           --notes #{Shellwords.escape(notes)}
       SHELL
     )

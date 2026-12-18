@@ -2,16 +2,16 @@
 
 ## RustDesk
 
-RustDeskX redistributes a modified application bundle derived from the official RustDesk macOS arm64 release.
+DeskRust redistributes a modified application bundle derived from the official RustDesk macOS arm64 release.
 
 - Project: RustDesk
-- Corresponding upstream source: https://github.com/rustdesk/rustdesk/tree/1.5.3
-- Source archive: https://github.com/rustdesk/rustdesk/archive/refs/tags/1.5.3.tar.gz
-- Pinned release: 1.5.3
-- License: GNU Affero General Public License v3.0 (AGPL-3.0); see [LICENSE](LICENSE) and the [upstream license](https://github.com/rustdesk/rustdesk/blob/1.5.3/LICENCE)
+- Corresponding upstream source: https://github.com/rustdesk/rustdesk/tree/1.5.5
+- Source archive: https://github.com/rustdesk/rustdesk/archive/refs/tags/1.5.5.tar.gz
+- Pinned release: 1.5.5
+- License: GNU Affero General Public License v3.0 (AGPL-3.0); see [LICENSE](LICENSE) and the [upstream license](https://github.com/rustdesk/rustdesk/blob/1.5.5/LICENCE)
 - Upstream copyright notices remain in the application bundle.
 
-The modifications performed by this repository are limited to application naming, bundle identifier, URL scheme, executable filename, code signing, notarization, and packaging. RustDeskX is not affiliated with or endorsed by the RustDesk project.
+The modifications performed by this repository are limited to application naming, bundle identifier, URL scheme, executable filename, code signing, notarization, and packaging. DeskRust is not affiliated with or endorsed by the RustDesk project.
 
 
 ## Rebranding and redistribution sources
@@ -22,6 +22,6 @@ The complete wrapper changes are maintained in [Scripts/](Scripts/), with packag
 instructions in [DISTRIBUTION.md](DISTRIBUTION.md). Retain upstream notices in the application.
 
 Each distributed version must identify its exact upstream source version and the matching
-RustDeskX wrapper revision, and provide source links alongside the binary download.
+DeskRust wrapper revision, and provide source links alongside the binary download.
 When changing the upstream version, update these references and verify source availability
 before publication. These links describe the sources; they do not claim a local source build was verified.

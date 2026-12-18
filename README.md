@@ -41,7 +41,7 @@ CODE_SIGN_IDENTITY=- Scripts/package-release.sh
 ```
 
 上述命令生成本地 ad-hoc 验证包，会下载上游 DMG 并写入 `dist/`，不用于正式分发或替换已安装应用。
-正式发行使用 `v<上游版本>.<修订号>` 标签，例如 `v1.5.5.1`。签名、公证与发布步骤见 [DISTRIBUTION.md](DISTRIBUTION.md)。
+正式发行使用 `v<上游版本>.<修订号>` 标签，例如 `v1.5.5.2`。签名、公证与发布步骤见 [DISTRIBUTION.md](DISTRIBUTION.md)。
 
 ## 上游与许可
 
